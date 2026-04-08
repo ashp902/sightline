@@ -40,7 +40,7 @@ src/state/        Zustand application store
 src/types/        Shared TypeScript types
 ```
 
-## Setup
+## Development Setup
 
 1. Install dependencies:
 
@@ -60,12 +60,32 @@ npm run dev
 npm run build
 ```
 
+## Packaged Desktop Build
+
+To create a standalone macOS app bundle for testers:
+
+```bash
+npm run package:mac
+```
+
+Output:
+
+- packaged app artifacts are written to `release/`
+- the main tester-ready file will be a macOS zip archive such as `release/Sightline Studio-0.1.0-arm64-mac.zip`
+
+Notes:
+
+- this produces an unsigned macOS build
+- on a tester machine, macOS may require `Right Click -> Open` the first time
+- the tester does not need the source code or `node_modules`
+- the packaged app still runs fully locally with no cloud dependency
+
 ## Usage
 
 1. Launch the app.
-2. Click `Import GeoTIFF` to load a DEM, or `Load Sample DEM` for a generated development raster.
+2. Click `Import DEM` to load a GeoTIFF DEM.
 3. Click anywhere on the map to add an observer point.
-4. Edit observer properties in the left sidebar.
+4. Edit observer properties from the observer card in the left sidebar.
 5. Click `Compute Viewshed` to generate visible and hidden terrain.
 6. Toggle raster mode, visible-only mode, or combined coverage mode from the UI.
 7. Save the project as JSON or export the current screenshot and viewshed results.
